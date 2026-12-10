@@ -1,0 +1,10 @@
+{
+  "contracts/UrbanMoveTaxi.sol": {
+    "__sources__": {
+      "contracts/UrbanMoveTaxi.sol": {
+        "content": "\n // SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\ncontract UrbanMoveTaxi {\n\n    address public owner;\n    uint256 public bookingCount;\n\n    enum BookingStatus {\n        Created,\n        Accepted,\n        Completed,\n        Cancelled\n    }\n\n    struct Booking {\n        uint256 bookingId;\n        address passenger;\n        address driver;\n        uint256 fare;\n        BookingStatus status;\n    }\n\n    mapping(uint256 => Booking) public bookings;\n\n    constructor() {\n        owner = msg.sender;\n    }\n}\n",
+        "file": "contracts/UrbanMoveTaxi.sol"
+      }
+    }
+  }
+}
