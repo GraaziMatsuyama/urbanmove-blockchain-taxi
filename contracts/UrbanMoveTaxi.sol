@@ -27,4 +27,27 @@ contract UrbanMoveTaxi {
     constructor() {
         owner = msg.sender;
     }
+
+    event BookingCreated(
+        uint256 indexed bookingId,
+        address indexed passenger,
+        uint256 fare
+    );
+
+    function createBooking(uint256 _fare) public {
+        require(_fare > 0, "Fare must be greater than zero");
+
+        bookingCount++;
+
+        bookings[bookingCount] = Booking({
+            bookingId: bookingCount,
+            passenger: msg.sender,
+            driver: address(0),
+            fare: _fare,
+            status: BookingStatus.Created
+        });
+
+        emit BookingCreated(bookingCount, msg.sender, _fare);
+    }
+
 }

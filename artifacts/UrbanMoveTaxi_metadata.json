@@ -11,6 +11,31 @@
 				"type": "constructor"
 			},
 			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "bookingId",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "passenger",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "fare",
+						"type": "uint256"
+					}
+				],
+				"name": "BookingCreated",
+				"type": "event"
+			},
+			{
 				"inputs": [],
 				"name": "bookingCount",
 				"outputs": [
@@ -63,6 +88,19 @@
 				"type": "function"
 			},
 			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_fare",
+						"type": "uint256"
+					}
+				],
+				"name": "createBooking",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
 				"inputs": [],
 				"name": "owner",
 				"outputs": [
@@ -104,11 +142,11 @@
 	},
 	"sources": {
 		"contracts/UrbanMoveTaxi.sol": {
-			"keccak256": "0x53906a441bd1b6f8373f9764dfdbda6e9bbdbcfa8efe8881c86ba68a5b2d3df7",
+			"keccak256": "0x495109381d816f8716c953f233f60baf9ab1a5dc329759093691bc24d598d4d4",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://c715d41d5da3e903cb6c1438cb2d18ac496ec558b19470049fcfff26997d9716",
-				"dweb:/ipfs/QmXPdAFRpshTRwxe5ap4Hdrs3SwCRSbEtGBPcEj7WXmeDy"
+				"bzz-raw://c9fb587f0bde642096de852501c987258c37f3d3e9ec00f0f0ec093b8fdd8836",
+				"dweb:/ipfs/QmSxJ19MHpL1tgzVAK8UVMKPKi7znWYEEX3BTqduZUo26V"
 			]
 		}
 	},
