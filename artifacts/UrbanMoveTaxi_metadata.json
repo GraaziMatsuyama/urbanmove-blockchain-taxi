@@ -22,6 +22,50 @@
 					{
 						"indexed": true,
 						"internalType": "address",
+						"name": "driver",
+						"type": "address"
+					}
+				],
+				"name": "BookingAccepted",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "bookingId",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "passenger",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "refundAmount",
+						"type": "uint256"
+					}
+				],
+				"name": "BookingCancelled",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "bookingId",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
 						"name": "passenger",
 						"type": "address"
 					},
@@ -59,6 +103,63 @@
 				],
 				"name": "FarePaid",
 				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "bookingId",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "driver",
+						"type": "address"
+					}
+				],
+				"name": "JourneyCompleted",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "bookingId",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "driver",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "PaymentReleased",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_bookingId",
+						"type": "uint256"
+					}
+				],
+				"name": "acceptBooking",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
 			},
 			{
 				"inputs": [],
@@ -110,6 +211,32 @@
 					}
 				],
 				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_bookingId",
+						"type": "uint256"
+					}
+				],
+				"name": "cancelBooking",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_bookingId",
+						"type": "uint256"
+					}
+				],
+				"name": "completeJourney",
+				"outputs": [],
+				"stateMutability": "nonpayable",
 				"type": "function"
 			},
 			{
@@ -182,6 +309,19 @@
 				"outputs": [],
 				"stateMutability": "payable",
 				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_bookingId",
+						"type": "uint256"
+					}
+				],
+				"name": "releasePayment",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
 			}
 		],
 		"devdoc": {
@@ -212,11 +352,11 @@
 	},
 	"sources": {
 		"contracts/UrbanMoveTaxi.sol": {
-			"keccak256": "0x15f7ba74192ae5c1c9a641e331a02e54073edf4ea6e53e2fba98717ee9f45d4a",
+			"keccak256": "0x3cdcc34b5edcd7b69e0e92b5dfb5b0e79ca7cef9a50462fea4fbf71e82d3b743",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://7e31966d53cbedd0c36dedde684df2a82a602847d8c26d01fa21dafd2606470d",
-				"dweb:/ipfs/QmQXXrBAvxHSpFyQumBgCr2h7Yq8PW6YEEkXw2iUX4g2Yk"
+				"bzz-raw://f9d22f41134f019e854f06548d8ef1026618db86d98d7e9e71c07dbaec75ccb0",
+				"dweb:/ipfs/QmXgYdKAqX8mJ8GcSTWdy8HDvQmewYHpP7faNcPwwoSo1s"
 			]
 		}
 	},
