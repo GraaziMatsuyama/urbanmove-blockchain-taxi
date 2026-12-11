@@ -84,6 +84,19 @@
 				"inputs": [
 					{
 						"indexed": true,
+						"internalType": "address",
+						"name": "driver",
+						"type": "address"
+					}
+				],
+				"name": "DriverVerified",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
 						"internalType": "uint256",
 						"name": "bookingId",
 						"type": "uint256"
@@ -322,6 +335,38 @@
 				"outputs": [],
 				"stateMutability": "nonpayable",
 				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "verifiedDrivers",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_driver",
+						"type": "address"
+					}
+				],
+				"name": "verifyDriver",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
 			}
 		],
 		"devdoc": {
@@ -352,11 +397,11 @@
 	},
 	"sources": {
 		"contracts/UrbanMoveTaxi.sol": {
-			"keccak256": "0x3cdcc34b5edcd7b69e0e92b5dfb5b0e79ca7cef9a50462fea4fbf71e82d3b743",
+			"keccak256": "0xbe1416fdeb2435f6cb246990f7110ac680a879507cd9881eb79158729b9ce887",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://f9d22f41134f019e854f06548d8ef1026618db86d98d7e9e71c07dbaec75ccb0",
-				"dweb:/ipfs/QmXgYdKAqX8mJ8GcSTWdy8HDvQmewYHpP7faNcPwwoSo1s"
+				"bzz-raw://f7e5bc4e2fdc6881c1526e72f6fa440edc84613baecf0bc346680d548300c519",
+				"dweb:/ipfs/QmQ3W6oM4kvpyxdzcLLw9ca9bc9Y1e3h2w4WDGrxnUDFhP"
 			]
 		}
 	},

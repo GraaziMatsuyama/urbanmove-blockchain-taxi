@@ -24,6 +24,7 @@ contract UrbanMoveTaxi {
 
     mapping(uint256 => Booking) public bookings;
     mapping(uint256 => bool) public farePaid;
+    mapping(address => bool) public verifiedDrivers;
 
     constructor() {
         owner = msg.sender;
@@ -100,6 +101,12 @@ contract UrbanMoveTaxi {
     );
 
     function acceptBooking(uint256 _bookingId) public {
+        
+            require(
+            verifiedDrivers[msg.sender],
+            "Driver is not verified"
+        );
+
         require(
             _bookingId > 0 && _bookingId <= bookingCount,
             "Booking does not exist"
@@ -245,5 +252,30 @@ contract UrbanMoveTaxi {
             refundAmount
         );
     }
+
+
+    event DriverVerified(address indexed driver);
+
+    function verifyDriver(address _driver) public {
+        require(
+            msg.sender == owner,
+            "Only the owner can verify drivers"
+        );
+
+        require(
+            _driver != address(0),
+            "Invalid driver address"
+        );
+
+        require(
+            !verifiedDrivers[_driver],
+            "Driver already verified"
+        );
+
+        verifiedDrivers[_driver] = true;
+
+        emit DriverVerified(_driver);
+    }
+
 
 }
